@@ -1,10 +1,11 @@
-import React from "react";
-import Movie from "./Movie";
-import classes from "./MoviesList.module.css";
+
+import React from 'react';
+import Movie from './Movie';
+import classes from './MoviesList.module.css';
 
 const MoviesList = (props) => {
   return (
-    <ul className={classes["movies-list"]}>
+    <ul className={classes['movies-list']}>
       {props.movies.map((movie) => (
         <Movie
           key={movie.id}
@@ -17,4 +18,4 @@ const MoviesList = (props) => {
   );
 };
 
-export default MoviesList;
+export default React.memo(MoviesList);
