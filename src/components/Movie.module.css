@@ -1,0 +1,27 @@
+.movie {
+  margin: 1rem 0;
+  padding: 1rem;
+  background-color: #37006e;
+  border-radius: 12px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+}
+
+.movie h2 {
+  color: #ffed00;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.movie h3 {
+  color: #ddd;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.movie p {
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}

@@ -1,0 +1,46 @@
+section {
+  margin: 2rem auto;
+  width: 90%;
+  max-width: 40rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+}
+
+button {
+  display: block;
+  margin: 0 auto;
+  padding: 1rem 3rem;
+  border: none;
+  border-radius: 30px;
+  background-color: #37006e;
+  color: white;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #510077;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.loader {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #37006e;
+  padding: 1rem;
+}
+
+.error {
+  text-align: center;
+  color: #b30000;
+  font-weight: bold;
+  padding: 1rem;
+}
