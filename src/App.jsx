@@ -1,4 +1,5 @@
-import { useState } from 'react';
+
+import { useEffect, useState } from 'react';
 import './App.css';
 
 import MoviesList from './components/MoviesList';
@@ -7,6 +8,7 @@ function App() {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [retry, setRetry] = useState(false);
 
   async function fetchMoviesHandler() {
     setIsLoading(true);
@@ -16,7 +18,7 @@ function App() {
       const response = await fetch('https://swapi.info/api/films');
 
       if (!response.ok) {
-        throw new Error('Something went wrong!');
+        throw new Error('Something went wrong');
       }
 
       const data = await response.json();
@@ -29,19 +31,44 @@ function App() {
       }));
 
       setMovies(transformedMovies);
-    } catch (error) {
-      setError(error.message);
-    }
+      setRetry(false);
 
-    setIsLoading(false);
+    } catch (error) {
+      setError('Something went wrong....Retrying');
+      setRetry(true);
+
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!retry) return;
+
+    const timer = setTimeout(() => {
+      fetchMoviesHandler();
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [retry]);
+
+  function cancelRetryHandler() {
+    setRetry(false);
+    setError('Retry cancelled.');
   }
 
   return (
     <>
       <section>
-        <button onClick={fetchMoviesHandler} disabled={isLoading}>
+        <button onClick={fetchMoviesHandler} disabled={isLoading || retry}>
           {isLoading ? 'Loading...' : 'Fetch Movies'}
         </button>
+
+        {retry && (
+          <button onClick={cancelRetryHandler}>
+            Cancel Retry
+          </button>
+        )}
       </section>
 
       <section>
