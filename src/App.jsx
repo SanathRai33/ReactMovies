@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import './App.css';
 import MoviesList from './components/MoviesList';
+import MovieForm from './components/MovieForm';
 
 function App() {
   const [movies, setMovies] = useState([]);
@@ -40,18 +41,21 @@ function App() {
     fetchMoviesHandler();
   }, [fetchMoviesHandler]);
 
+
   return (
     <div className="App">
       <section>
-        <h1>Star Wars Movies</h1>
+        <MovieForm />
+      </section>
 
-        {isLoading && <p>Loading movies...</p>}
+      <section>
+        <button onClick={fetchMoviesHandler}>
+          Fetch Movies
+        </button>
 
-        {!isLoading && error && <p>{error}</p>}
-
-        {!isLoading && !error && movies.length > 0 && (
-          <MoviesList movies={movies} />
-        )}
+        {isLoading && <p>Loading...</p>}
+        {error && <p>{error}</p>}
+        {!isLoading && !error && <MoviesList movies={movies} />}
       </section>
     </div>
   );
