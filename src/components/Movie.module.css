@@ -25,3 +25,16 @@
   line-height: 1.5;
   white-space: pre-line;
 }
+
+.movie button {
+  background-color: #b00020;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.movie button:hover {
+  background-color: #800018;
+}

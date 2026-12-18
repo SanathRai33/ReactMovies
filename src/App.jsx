@@ -4,6 +4,8 @@ import './App.css';
 import MoviesList from './components/MoviesList';
 import MovieForm from './components/MovieForm';
 
+const FIREBASE_URL = 'https://react-movies-72cc0-default-rtdb.asia-southeast1.firebasedatabase.app/movies';
+
 function App() {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -14,7 +16,7 @@ function App() {
     setError(null);
 
     try {
-      const response = await fetch('https://swapi.info/api/films');
+      const response = await fetch(`${FIREBASE_URL}.json`);
 
       if (!response.ok) {
         throw new Error('Something went wrong!');
@@ -22,14 +24,18 @@ function App() {
 
       const data = await response.json();
 
-      const transformedMovies = data.map((movieData) => ({
-        id: movieData.episode_id,
-        title: movieData.title,
-        openingText: movieData.opening_crawl,
-        releaseDate: movieData.release_date,
-      }));
+      const loadedMovies = [];
 
-      setMovies(transformedMovies);
+      for (const key in data || {}) {
+        loadedMovies.push({
+          id: key,
+          title: data[key].title,
+          openingText: data[key].openingText,
+          releaseDate: data[key].releaseDate,
+        });
+      }
+
+      setMovies(loadedMovies);
     } catch (error) {
       setError(error.message);
     } finally {
@@ -41,11 +47,59 @@ function App() {
     fetchMoviesHandler();
   }, [fetchMoviesHandler]);
 
+  const addMovieHandler = useCallback(async (movie) => {
+    try {
+      const response = await fetch(`${FIREBASE_URL}.json`, {
+        method: 'POST',
+        body: JSON.stringify(movie),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error('Could not add movie!');
+      }
+
+      const data = await response.json();
+
+      const newMovie = {
+        id: data.name,
+        ...movie,
+      };
+
+      setMovies((prevMovies) => [...prevMovies, newMovie]);
+    } catch (error) {
+      setError(error.message);
+      throw error;
+    }
+  }, []);
+
+  const deleteMovieHandler = useCallback(async (movieId) => {
+    try {
+      const response = await fetch(
+        `${FIREBASE_URL}/${movieId}.json`,
+        {
+          method: 'DELETE',
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Could not delete movie!');
+      }
+
+      setMovies((prevMovies) =>
+        prevMovies.filter((movie) => movie.id !== movieId)
+      );
+    } catch (error) {
+      setError(error.message);
+    }
+  }, []);
 
   return (
     <div className="App">
       <section>
-        <MovieForm />
+        <MovieForm onAddMovie={addMovieHandler} />
       </section>
 
       <section>
@@ -55,7 +109,13 @@ function App() {
 
         {isLoading && <p>Loading...</p>}
         {error && <p>{error}</p>}
-        {!isLoading && !error && <MoviesList movies={movies} />}
+
+        {!isLoading && (
+          <MoviesList
+            movies={movies}
+            onDeleteMovie={deleteMovieHandler}
+          />
+        )}
       </section>
     </div>
   );

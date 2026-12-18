@@ -2,7 +2,7 @@
 import React, { useCallback, useState } from 'react';
 import classes from './MovieForm.module.css';
 
-const MovieForm = () => {
+const MovieForm = ({ onAddMovie }) => {
   const [enteredMovie, setEnteredMovie] = useState({
     title: '',
     openingText: '',
@@ -18,23 +18,21 @@ const MovieForm = () => {
     }));
   }, []);
 
-  const handleSubmit = useCallback((event) => {
+  const handleSubmit = useCallback(async (event) => {
     event.preventDefault();
 
-    const NewMovieObj = {
-      title: enteredMovie.title,
-      openingText: enteredMovie.openingText,
-      releaseDate: enteredMovie.releaseDate,
-    };
+    try {
+      await onAddMovie(enteredMovie);
 
-    console.log(NewMovieObj);
-
-    setEnteredMovie({
-      title: '',
-      openingText: '',
-      releaseDate: '',
-    });
-  }, [enteredMovie]);
+      setEnteredMovie({
+        title: '',
+        openingText: '',
+        releaseDate: '',
+      });
+    } catch (error) {
+      console.error(error.message);
+    }
+  }, [enteredMovie, onAddMovie]);
 
   return (
     <form className={classes.form} onSubmit={handleSubmit}>
